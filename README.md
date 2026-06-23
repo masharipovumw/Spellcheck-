@@ -85,5 +85,5 @@ src/
 
 ---
 <div align="center">
-  <i>Built with ❤️ for better writing on the web.</i>
+  <i>gitbub.com/masharipovumw</i>
 </div>
