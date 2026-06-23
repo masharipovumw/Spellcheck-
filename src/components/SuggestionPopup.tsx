@@ -1,15 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-
 interface Props {
   suggestions: string[];
   onSelect: (word: string) => void;
   onDismiss: () => void;
   onAddToDictionary: () => void;
 }
-
-const CSS = /* css */`
+const CSS = `
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :host {
     --bg: #ffffff;
     --bg-hover: #f2f2f7;
@@ -24,7 +21,6 @@ const CSS = /* css */`
     --duration: 140ms;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
-
   @media (prefers-color-scheme: dark) {
     :host {
       --bg: #2c2c2e;
@@ -36,7 +32,6 @@ const CSS = /* css */`
       --shadow: 0 4px 6px -1px rgba(0,0,0,0.4), 0 16px 40px -4px rgba(0,0,0,0.5);
     }
   }
-
   .popup {
     background: var(--bg);
     border: 1px solid var(--border);
@@ -53,14 +48,11 @@ const CSS = /* css */`
     outline: none;
     -webkit-font-smoothing: antialiased;
   }
-
   @keyframes popIn {
     from { opacity: 0; transform: scale(0.88) translateY(-6px); }
     to   { opacity: 1; transform: scale(1)    translateY(0);     }
   }
-
   .list { padding: 5px 0; }
-
   .item {
     display: flex;
     align-items: center;
@@ -75,16 +67,13 @@ const CSS = /* css */`
     gap: 9px;
     position: relative;
   }
-
   .item:hover,
   .item.active {
     background: var(--bg-hover);
   }
-
   .item:first-child {
     font-weight: 600;
   }
-
   .item-badge {
     margin-left: auto;
     font-size: 10px;
@@ -92,17 +81,13 @@ const CSS = /* css */`
     opacity: 0;
     transition: opacity var(--duration);
   }
-
   .item:first-child .item-badge {
     opacity: 1;
     color: var(--accent);
     font-weight: 500;
   }
-
   .item:hover .item-badge { opacity: 0.7; }
-
   .divider { height: 1px; background: var(--bg-divider); margin: 3px 0; }
-
   .action {
     display: flex;
     align-items: center;
@@ -114,14 +99,11 @@ const CSS = /* css */`
     user-select: none;
     transition: background var(--duration) var(--ease), color var(--duration);
   }
-
   .action:hover {
     background: var(--bg-hover);
     color: var(--text-primary);
   }
-
   .action svg { flex-shrink: 0; }
-
   .empty {
     padding: 10px 14px;
     color: var(--text-secondary);
@@ -129,11 +111,9 @@ const CSS = /* css */`
     font-style: italic;
   }
 `;
-
 export function SuggestionPopup({ suggestions, onSelect, onDismiss, onAddToDictionary }: Props) {
   const [activeIdx, setActiveIdx] = useState(-1);
   const popupRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { onDismiss(); return; }
@@ -150,31 +130,22 @@ export function SuggestionPopup({ suggestions, onSelect, onDismiss, onAddToDicti
         onSelect(suggestions[activeIdx]);
       }
     };
-
     const onOutside = (e: MouseEvent) => {
-      // Use composedPath() to correctly pierce shadow DOM boundaries.
-      // e.target is retargeted to the shadow host, so contains() always
-      // returns false — composedPath() gives the real inner elements.
       const path = e.composedPath();
       const host = popupRef.current?.getRootNode() instanceof ShadowRoot
         ? (popupRef.current.getRootNode() as ShadowRoot).host
         : null;
-      if (host && path.includes(host)) return; // click was inside popup
+      if (host && path.includes(host)) return; 
       onDismiss();
     };
-
     document.addEventListener('keydown', onKey, true);
-    // Use bubble phase (false) so item onMouseDown fires before this check.
-    // Slight delay so the triggering click doesn't immediately dismiss.
     const t = setTimeout(() => document.addEventListener('mousedown', onOutside, false), 50);
-
     return () => {
       document.removeEventListener('keydown', onKey, true);
       clearTimeout(t);
       document.removeEventListener('mousedown', onOutside, false);
     };
   }, [activeIdx, suggestions, onSelect, onDismiss]);
-
   return (
     <>
       <style>{CSS}</style>

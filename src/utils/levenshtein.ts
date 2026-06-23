@@ -1,9 +1,7 @@
-/** Standard DP Levenshtein edit distance */
 export function levenshtein(a: string, b: string): number {
   const m = a.length, n = b.length;
   const prev = Array.from({ length: n + 1 }, (_, j) => j);
   const curr = new Array<number>(n + 1);
-
   for (let i = 1; i <= m; i++) {
     curr[0] = i;
     for (let j = 1; j <= n; j++) {
@@ -15,8 +13,6 @@ export function levenshtein(a: string, b: string): number {
   }
   return prev[n];
 }
-
-/** Re-rank nspell suggestions by edit distance, return top N */
 export function rankSuggestions(word: string, suggestions: string[], topN = 5): string[] {
   const lc = word.toLowerCase();
   return suggestions

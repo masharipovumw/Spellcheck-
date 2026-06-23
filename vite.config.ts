@@ -4,13 +4,8 @@ import { crx } from '@crxjs/vite-plugin';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import manifest from './manifest.json';
-
-// ESM equivalent of __dirname (not available in ES modules)
 const __dirname = dirname(fileURLToPath(import.meta.url));
-
-// crxjs accepts a plain ManifestV3 object
 const crxPlugin = crx({ manifest });
-
 export default defineConfig({
   plugins: [react(), crxPlugin],
   resolve: {
