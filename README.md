@@ -84,6 +84,8 @@ src/
 - [ ] **Premium tier gating**
 
 ---
+<img src="https://media.tenor.com/i3lImBg2UEQAAAAM/scaler-create-impact.gif" alt="Animated Showcase" width="80%" />
+---
 <div align="center">
   <i>gitbub.com/masharipovumw</i>
 </div>
